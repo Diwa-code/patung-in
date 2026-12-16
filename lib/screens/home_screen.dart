@@ -5,6 +5,7 @@ import '../models/event_summary.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_components.dart';
 import 'create_event_screen.dart';
+import 'history_screen.dart';
 import 'order_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,8 +16,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String _historyFilter = 'Semua';
-  int _selectedTab = 0;
   late Future<List<EventSummary>> _events;
 
   @override
@@ -33,6 +32,13 @@ class _HomeScreenState extends State<HomeScreen> {
     await Navigator.of(
       context,
     ).push(MaterialPageRoute<void>(builder: (_) => const CreateEventScreen()));
+    if (mounted) setState(_reloadEvents);
+  }
+
+  Future<void> _openHistory() async {
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const HistoryScreen()));
     if (mounted) setState(_reloadEvents);
   }
 
@@ -104,14 +110,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _homeContent(List<EventSummary> events) {
-    final visibleEvents = events.where((event) {
-      return switch (_historyFilter) {
-        'Selesai' => event.isPaid,
-        'Berjalan' => !event.isPaid,
-        _ => true,
-      };
-    }).toList();
-
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
       children: [
@@ -120,50 +118,19 @@ class _HomeScreenState extends State<HomeScreen> {
         _startSharingCard(),
         const SizedBox(height: 18),
         sectionHeading(
-          'Acara Tersimpan',
-          trailing: Text(
-            '${events.length} acara',
-            style: const TextStyle(color: AppColors.muted),
+          'Riwayat Patungan',
+          trailing: TextButton.icon(
+            onPressed: _openHistory,
+            icon: const Icon(Icons.arrow_forward, size: 16),
+            label: const Text('Lihat semua'),
           ),
         ),
         const SizedBox(height: 8),
         if (events.isEmpty)
           _emptyEvents()
-        else ...[
-          Row(
-            children: [
-              for (final filter in ['Semua', 'Berjalan', 'Selesai'])
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChoiceChip(
-                    label: Text(filter),
-                    selected: _historyFilter == filter,
-                    onSelected: (_) => setState(() => _historyFilter = filter),
-                    showCheckmark: false,
-                    backgroundColor: AppColors.bluePale,
-                    selectedColor: AppColors.green,
-                    labelStyle: TextStyle(
-                      color: _historyFilter == filter
-                          ? AppColors.white
-                          : AppColors.ink,
-                    ),
-                    side: BorderSide.none,
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          if (visibleEvents.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 20),
-              child: Text(
-                'Belum ada acara dengan status ini.',
-                textAlign: TextAlign.center,
-              ),
-            ),
-          for (final event in visibleEvents)
+        else
+          for (final event in events.take(3))
             _eventCard(event, onTap: () => _resumeEvent(event)),
-        ],
         const SizedBox(height: 8),
         _tipCard(),
       ],
@@ -360,12 +327,12 @@ class _HomeScreenState extends State<HomeScreen> {
           Icon(Icons.receipt_long_outlined, color: AppColors.muted, size: 32),
           SizedBox(height: 8),
           Text(
-            'Belum ada acara tersimpan.',
+            'Belum ada riwayat.',
             style: TextStyle(fontWeight: FontWeight.w700),
           ),
           SizedBox(height: 4),
           Text(
-            'Buat acara baru untuk mulai memasukkan peserta dan menu.',
+            'Riwayat patungan akan tampil di sini setelah acara dibuat.',
             textAlign: TextAlign.center,
           ),
         ],
@@ -489,12 +456,13 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         child: Row(
           children: List.generate(labels.length, (index) {
-            final selected = _selectedTab == index;
+            final selected = index == 0;
             return Expanded(
               child: InkWell(
                 onTap: () {
-                  setState(() => _selectedTab = index);
-                  if (index != 0) {
+                  if (index == 1) {
+                    _openHistory();
+                  } else if (index == 2) {
                     _notice('${labels[index]} akan segera tersedia');
                   }
                 },
