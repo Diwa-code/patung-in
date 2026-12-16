@@ -94,7 +94,7 @@ Status HTTP yang disarankan:
 
 3. **Integrasi Gemini Vision API**
    - Simpan `GEMINI_API_KEY` di **Environment Secret** server (jangan di-hardcode).
-   - Gunakan model cepat & hemat seperti `gemini-2.5-flash` (mendukung input gambar multimodal dan *Structured JSON Output*).
+   - Gunakan model cepat & hemat seperti `gemini-3.5-flash-lite` (mendukung input gambar multimodal dan *Structured JSON Output*).
    - Gunakan **System Prompt / Schema** agar Gemini:
      - Mengekstrak hanya baris menu/produk yang dibeli.
      - Menggunakan **harga total per baris item** untuk `price` (contoh: `2 x Es Teh @8.000 = 16.000` → `name: "Es Teh (2x)"`, `price: 16000`, `quantity: 2`).
