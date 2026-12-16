@@ -28,7 +28,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('RINGKASAN PENYIMPANAN LOKAL'), findsOneWidget);
-    expect(find.text('Belum ada acara tersimpan.'), findsOneWidget);
+    expect(find.text('Belum ada riwayat.'), findsOneWidget);
     await tester.tap(find.text('Acara Patungan Baru'));
     await tester.pumpAndSettle();
     expect(find.text('Langkah 1: Tambah Peserta'), findsOneWidget);
