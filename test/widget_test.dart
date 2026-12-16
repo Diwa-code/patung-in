@@ -43,12 +43,12 @@ void main() {
 
     await tester.enterText(find.byType(TextField).at(0), 'Nasi goreng');
     await tester.enterText(find.byType(TextField).at(1), '30000');
-    await tester.ensureVisible(find.text('Simpan Menu ke Tagihan'));
+    await tester.ensureVisible(find.text('Simpan Menu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Simpan Menu ke Tagihan'));
+    await tester.tap(find.text('Simpan Menu'));
     await tester.pumpAndSettle();
     expect(find.text('Nasi goreng'), findsOneWidget);
-    await tester.tap(find.text('Lanjut ke Kasir & Pajak'));
+    await tester.tap(find.text('Lanjut ke Kasir'));
     await tester.pumpAndSettle();
     expect(find.text('Langkah 3: Pembayaran Kasir'), findsOneWidget);
 

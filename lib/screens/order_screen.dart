@@ -181,9 +181,9 @@ class _OrderScreenState extends State<OrderScreen> {
                     Icons.auto_awesome_outlined,
                     color: AppColors.ink,
                   ),
-                  title: const Text('Coba Contoh Hasil Scan (Demo)'),
+                  title: const Text('Contoh Hasil Scan (Demo)'),
                   subtitle: const Text(
-                    'Preview alur review & pengelompokan peserta',
+                    'Lihat contoh review & bagi pesanan',
                   ),
                   onTap: () {
                     Navigator.of(sheetContext).pop();
@@ -236,10 +236,9 @@ class _OrderScreenState extends State<OrderScreen> {
           builder: (dialogContext) => AlertDialog(
             title: const Text('Backend Belum Terhubung'),
             content: const Text(
-              'Foto struk sudah berhasil dipilih, tetapi endpoint backend '
-              '(${ReceiptScannerService.scanRoute}) belum dikonfigurasi.\n\n'
+              'Foto struk siap, tetapi URL backend belum diatur.\n\n'
               'Jalankan app dengan --dart-define=RECEIPT_API_URL=https://... '
-              'atau coba Contoh Hasil Scan untuk melihat alur pengelompokan.',
+              'atau coba Contoh Demo.',
             ),
             actions: [
               TextButton(
@@ -259,7 +258,12 @@ class _OrderScreenState extends State<OrderScreen> {
       } else {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(error.message)));
+        ).showSnackBar(
+          SnackBar(
+            content: Text(error.message),
+            duration: const Duration(seconds: 5),
+          ),
+        );
       }
     } catch (error) {
       if (!mounted) return;
@@ -348,7 +352,7 @@ class _OrderScreenState extends State<OrderScreen> {
           ),
           const SizedBox(height: 8),
           primaryButton(
-            label: 'Lanjut ke Kasir & Pajak',
+            label: 'Lanjut ke Kasir',
             icon: Icons.arrow_forward,
             onPressed: _items.isEmpty ? null : _openCashier,
           ),
@@ -382,7 +386,7 @@ class _OrderScreenState extends State<OrderScreen> {
                       ),
                       SizedBox(height: 2),
                       Text(
-                        'Foto struk untuk langsung mengisi daftar pesanan.',
+                        'Foto struk, otomatis jadi pesanan.',
                         style: TextStyle(color: AppColors.muted, fontSize: 12),
                       ),
                     ],
@@ -424,7 +428,7 @@ class _OrderScreenState extends State<OrderScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const FieldLabel('Nama Makanan / Minuman'),
+                const FieldLabel('Nama Menu'),
                 const SizedBox(height: 6),
                 TextField(
                   controller: _nameController,
@@ -434,7 +438,7 @@ class _OrderScreenState extends State<OrderScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const FieldLabel('Harga Menu (Rp)'),
+                const FieldLabel('Harga (Rp)'),
                 const SizedBox(height: 6),
                 TextField(
                   controller: _priceController,
@@ -514,7 +518,7 @@ class _OrderScreenState extends State<OrderScreen> {
                         color: AppColors.green,
                       ),
                       const SizedBox(width: 8),
-                      const Expanded(child: Text('Beban patungan per orang:')),
+                      const Expanded(child: Text('Patungan / orang:')),
                       Text(
                         '${formatRupiah(_estimatedShare)} / org',
                         style: const TextStyle(
@@ -527,7 +531,7 @@ class _OrderScreenState extends State<OrderScreen> {
                 ),
                 const SizedBox(height: 14),
                 primaryButton(
-                  label: 'Simpan Menu ke Tagihan',
+                  label: 'Simpan Menu',
                   icon: Icons.add_circle_outline,
                   onPressed: _addMenu,
                 ),
