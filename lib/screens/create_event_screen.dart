@@ -145,7 +145,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                     const SizedBox(width: 8),
                     const Expanded(
                       child: Text(
-                        'Tambah Peserta Patungan',
+                        'Peserta Patungan',
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
@@ -161,7 +161,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                 ),
                 const SizedBox(height: 7),
                 const Text(
-                  'Minimal 2 orang untuk mulai membagi tagihan secara adil.',
+                  'Minimal 2 orang untuk mulai patungan.',
                 ),
                 const SizedBox(height: 12),
                 Row(
