@@ -194,4 +194,9 @@ class PatunganRepository {
         )
         .toList();
   }
+
+  Future<void> deleteEvent(int eventId) async {
+    final database = await LocalDatabase.instance;
+    await database.delete('events', where: 'id = ?', whereArgs: [eventId]);
+  }
 }
