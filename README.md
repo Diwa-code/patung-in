@@ -10,6 +10,11 @@ Flutter app for recording shared-bill events and calculating participant balance
 - `lib/models/` contains event, participant, and order models.
 - `lib/data/` contains the SQLite database and repository.
 
+## Download Android app
+
+[Download the latest APK](https://github.com/Diwa-code/patung-in/releases/latest/download/release.apk)
+from the [GitHub Releases page](https://github.com/Diwa-code/patung-in/releases).
+
 ## Local storage
 
 Events, participants, menu items, and cashier payment records are stored in SQLite
