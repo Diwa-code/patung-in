@@ -156,10 +156,12 @@ class _CashierScreenState extends State<CashierScreen> {
                           style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
-                      badge(
-                        widget.eventName,
-                        background: AppColors.blue,
-                        foreground: AppColors.muted,
+                      Flexible(
+                        child: badge(
+                          widget.eventName,
+                          background: AppColors.blue,
+                          foreground: AppColors.muted,
+                        ),
                       ),
                     ],
                   ),
@@ -192,13 +194,13 @@ class _CashierScreenState extends State<CashierScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'TOTAL TAGIHAN KASIR',
+                                    'TOTAL KASIR',
                                     style: TextStyle(
                                       color: AppColors.green,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
-                                  Text('Wajib terbayar lunas'),
+                                  Text('Wajib lunas'),
                                 ],
                               ),
                             ),
@@ -279,7 +281,7 @@ class _CashierScreenState extends State<CashierScreen> {
           ),
           const SizedBox(height: 6),
           const Text(
-            'Masukkan nominal yang ditalangi/dibayar masing-masing orang. Anda dapat membagi talangan jika kasir split-bill:',
+            'Isi nominal yang dibayar tiap orang (bisa split-bill):',
           ),
           const SizedBox(height: 10),
           for (var index = 0; index < widget.participants.length; index++)
@@ -298,7 +300,7 @@ class _CashierScreenState extends State<CashierScreen> {
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Tips Nyaman: Orang yang membayar di kasir nantinya akan otomatis dikreditkan dan menerima uang transfer dari anggota lain di langkah Pelunasan.',
+                    'Tips: Pembayar di kasir otomatis menerima transfer dari peserta lain di langkah Pelunasan.',
                     style: TextStyle(height: 1.45),
                   ),
                 ),
