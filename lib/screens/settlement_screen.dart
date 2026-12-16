@@ -104,7 +104,7 @@ class SettlementScreen extends StatelessWidget {
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
           ),
           const Text(
-            'Pembayaran kasir telah dicatat. Berikut pembagian biaya dan transfer antar peserta.',
+            'Pembayaran tercatat. Berikut rincian transfer tiap peserta.',
           ),
           const SizedBox(height: 16),
           appPanel(
@@ -136,7 +136,7 @@ class SettlementScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 if (transfers.isEmpty)
-                  const Text('Tidak ada transfer tambahan yang diperlukan.'),
+                  const Text('Semua lunas, tidak perlu transfer.'),
                 for (final transfer in transfers)
                   _transferCard(
                     context,
