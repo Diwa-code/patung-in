@@ -165,7 +165,7 @@ class _ReceiptReviewScreenState extends State<ReceiptReviewScreen> {
               primaryButton(
                 label: _saving
                     ? 'Menyimpan...'
-                    : 'Simpan ke Daftar Pesanan (${_rows.length})',
+                    : 'Simpan Pesanan (${_rows.length})',
                 icon: Icons.check_circle_outline,
                 onPressed: _saving ? null : _saveAll,
               ),
@@ -207,13 +207,13 @@ class _ReceiptReviewScreenState extends State<ReceiptReviewScreen> {
                 ),
                 const SizedBox(height: 6),
                 const Text(
-                  'Periksa nama & harga jika ada yang kurang pas, lalu pilih siapa saja yang memesan tiap menu.',
+                  'Cek nama & harga, lalu pilih pemesannya.',
                   style: TextStyle(color: AppColors.muted, fontSize: 13),
                 ),
                 if (taxAmount != null && taxAmount > 0) ...[
                   const SizedBox(height: 8),
                   Text(
-                    'Info pajak/biaya di struk: ${formatRupiah(taxAmount)} (bisa diatur di Langkah 3: Kasir & Pajak)',
+                    'Pajak di struk: ${formatRupiah(taxAmount)} (atur di Kasir)',
                     style: const TextStyle(
                       color: AppColors.green,
                       fontSize: 12,
