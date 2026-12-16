@@ -1,32 +1,13 @@
 # Patungan Tagihan
 
-Flutter app for recording shared-bill events and calculating participant balances.
+Aplikasi Flutter untuk mencatat patungan, membagi pesanan, dan menghitung pembayaran antar peserta.
 
-## Code layout
+## Unduh Android
 
-- `lib/main.dart` starts the app; `lib/app.dart` configures the app theme.
-- `lib/screens/` contains the home, event setup, menu, cashier, and settlement screens.
-- `lib/widgets/` contains shared workflow and UI components.
-- `lib/models/` contains event, participant, and order models.
-- `lib/data/` contains the SQLite database and repository.
+[Unduh APK terbaru](https://github.com/Diwa-code/patung-in/releases/latest/download/release.apk).
 
-## Download Android app
+Setelah diunduh, buka `release.apk` di perangkat Android dan izinkan pemasangan aplikasi dari sumber ini jika diminta.
 
-[Download the latest APK](https://github.com/Diwa-code/patung-in/releases/latest/download/release.apk)
-from the [GitHub Releases page](https://github.com/Diwa-code/patung-in/releases).
+## iOS
 
-## Local storage
-
-Events, participants, menu items, and cashier payment records are stored in SQLite
-on the device. Android and iOS use `sqflite`; macOS, Windows, and Linux use the
-SQLite FFI driver. The database is named `patungan_tagihan.db`.
-
-Payment amounts are manual records only. The app does not initiate bank, e-wallet,
-or QRIS payments.
-
-## Verify
-
-```sh
-flutter analyze
-flutter test
-```
+Versi iOS belum tersedia untuk diunduh. Aplikasi dapat dibangun untuk iOS, tetapi distribusi memerlukan signing dan provisioning Apple, biasanya melalui TestFlight atau App Store. Belum ada IPA atau tautan TestFlight yang dipublikasikan.
